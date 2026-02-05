@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Цифровая упаковка ваших пространств</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<style>
+:root {
+  --primary: #6b4c9a;
+  --secondary: #d4a5a5;
+  --accent: #f9a8d4;
+  --gold: #fde68a;
+  --dark: #1a0b24;
+  --light: #f5f3f7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; /* Убираем синее выделение при клике на iOS */
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #1a0b24 0%, #2d1b3d 100%);
+  color: var(--light);
+  /* Адаптация тела документа: вместо центрирования фиксируем по верху на мобильных */
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 10px; /* Небольшой отступ от краев экрана */
+}
+
+.a4-container {
+  /* Базовые стили для десктопа (A4) */
+  width: 794px;
+  height: 1123px;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(107, 76, 154, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(212, 165, 165, 0.2) 0%, transparent 50%),
+    linear-gradient(180deg, #1a0b24 0%, #0f0612 100%);
+  position: relative;
+  overflow: hidden; /* Скрываем вылезающие декорации */
+  display: flex;
+  flex-direction: column;
+  padding: 35px 40px 40px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+}
+
+/* Декоративные элементы */
+.decorative-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 1; /* Чтобы были под текстом */
+}
+
+.circle-1 {
+  width: 250px;
+  height: 250px;
+  background: rgba(107, 76, 154, 0.4);
+  top: -80px;
+  right: -50px;
+}
+
+.circle-2 {
+  width: 200px;
+  height: 200px;
+  background: rgba(249, 168, 212, 0.3);
+  bottom: -60px;
+  left: -50px;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #f5f3f7 0%, #d4a5a5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: rgba(245, 243, 247, 0.8);
+}
+
+.divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  margin: 10px auto 20px;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--light);
+}
+
+.description {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(245, 243, 247, 0.85);
+  margin-bottom: 10px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.benefit-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.benefit-icon {
+  color: var(--accent);
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.benefit-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--light);
+}
+
+.benefit-text {
+  font-size: 11px;
+  line-height: 1.3;
+  color: rgba(245, 243, 247, 0.75);
+}
+
+.services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.service-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.service-icon {
+  color: var(--accent);
+  font-size: 28px;
+}
+
+.service-details {
+  flex: 1;
+}
+
+.service-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: var(--light);
+}
+
+.service-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.examples-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.example-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.example-image {
+  width: 100%;
+  height: 120px;
+  object-fit: cover; /* Заполняем контейнер */
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.example-content {
+  padding: 10px;
+  text-align: center;
+}
+
+.example-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--light);
+}
+
+.example-description {
+  font-size: 11px;
+  line-height: 1.3;
+  color: rgba(245, 243, 247, 0.75);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(253, 230, 138, 0.1);
+  border-radius: 15px;
+  padding: 15px 25px;
+  border-left: 3px solid var(--gold);
+}
+
+.footer-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--light);
+}
+
+.footer-button {
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  color: var(--dark);
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 5px 15px rgba(249, 168, 212, 0.3);
+  display: inline-block;
+}
+
+.footer-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(249, 168, 212, 0.4);
+}
+
+/* --- АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ (iOS) --- */
+@media (max-width: 820px) {
+  body {
+    align-items: flex-start; /* Выравниваем по верху */
+    padding: 0;
+  }
+
+  .a4-container {
+    width: 100%; /* На всю ширину экрана */
+    height: auto; /* Высота зависит от контента */
+    min-height: 100vh;
+    padding: 25px 20px 40px; /* Уменьшаем отступы по бокам */
+    overflow: visible; /* Чтобы тени и градиенты не обрезались */
+    border-radius: 0;
+    box-shadow: none; /* Убираем внешнюю тень на весь экран */
+  }
+
+  /* Декоративные круги подстраиваем */
+  .circle-1 { top: -50px; right: -50px; width: 200px; height: 200px; }
+  .circle-2 { bottom: -50px; left: -50px; width: 180px; height: 180px; }
+
+  .title {
+    font-size: 26px; /* Уменьшаем заголовок */
+  }
+
+  .main-content {
+    grid-template-columns: 1fr; /* Колонки становятся в одну стопку */
+    gap: 40px; /* Увеличиваем отступ между блоками */
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr); /* Остаются 2 в ряд, если места мало - можно 1fr */
+  }
+  
+  /* Для очень узких экранов (iPhone SE) делаем карточки преимуществ в 1 колонку */
+  @media (max-width: 380px) {
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+  }
+
+  .examples-container {
+    grid-template-columns: 1fr; /* Картинки одна под другой */
+  }
+
+  .example-image {
+    height: 200px; /* Увеличиваем высоту картинок на мобильном */
+  }
+
+  /* Адаптация карточек услуг для узких экранов */
+  .service-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .service-info {
+    width: 100%;
+  }
+
+  .service-price {
+    align-self: flex-end; /* Цена справа внизу */
+    font-size: 20px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .footer-text {
+    font-size: 16px;
+  }
+
+  .footer-button {
+    width: 100%; /* Кнопка на всю ширину */
+    text-align: center;
+    padding: 14px 20px; /* Увеличиваем зону нажатия для пальца */
+    font-size: 18px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="a4-container">
+  <div class="decorative-circle circle-1"></div>
+  <div class="decorative-circle circle-2"></div>
+  
+  <div class="content">
+    <div class="header">
+      <h1 class="title">Цифровая упаковка ваших проектов и практик под ключ</h1>
+      <div class="divider"></div>
+      <p class="subtitle">Для проводников, менторов, психологов и организаторов ретритов. Создаем эстетичное и функциональное пространство, которое созвучно вашим ценностям..</p>
+    </div>
+    
+    <div class="main-content">
+      <div class="column">
+        <h2 class="section-title">Наше видение:</h2>
+        <p class="description"> Мы переносим глубину вашего продукта в цифровой мир, создавая визуальный и технический фундамент, который транслирует вашу уникальную энергию и профессионализм..</p>
+        
+        <h2 class="section-title">Преимущества</h2>
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <i class="material-icons benefit-icon">verified_user</i>
+            <h3 class="benefit-title">Доверие</h3>
+            <p class="benefit-text">Проект выглядит безопасным</p>
+          </div>
+          
+          <div class="benefit-card">
+            <i class="material-icons benefit-icon">account_tree</i>
+            <h3 class="benefit-title">Структура</h3>
+            <p class="benefit-text">Участники лучше понимают ваш путь</p>
+          </div>
+          
+          <div class="benefit-card">
+            <i class="material-icons benefit-icon">smart_toy</i>
+            <h3 class="benefit-title">Автоматизация</h3>
+            <p class="benefit-text">Меньше ручной работы</p>
+          </div>
+          
+          <div class="benefit-card">
+            <i class="material-icons benefit-icon">show_chart</i>
+            <h3 class="benefit-title">Результат</h3>
+            <p class="benefit-text">Рост вовлечённости</p>
+          </div>
+        </div>
+        
+        <h2 class="section-title">Наши услуги</h2>
+        <div class="services-list">
+          <div class="service-card">
+            <div class="service-info">
+              <i class="material-icons service-icon">smart_toy</i>
+              <div class="service-details">
+                <h3 class="service-title">Чат-бот регистрации и оплаты</h3>
+              </div>
+            </div>
+            <div class="service-price">5 000 ₽ *</div>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-info">
+              <i class="material-icons service-icon">description</i>
+              <div class="service-details">
+                <h3 class="service-title">Лендинг-презентация</h3>
+              </div>
+            </div>
+            <div class="service-price">10 000 ₽</div>
+          </div>
+          
+          <div class="service-card">
+            <div class="service-info">
+              <i class="material-icons service-icon">groups</i>
+              <div class="service-details">
+                <h3 class="service-title">Telegram/ВК-сообщество</h3>
+              </div>
+            </div>
+            <div class="service-price">5 000 ₽</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="column">
+        <h2 class="section-title">Примеры работ</h2>
+        <div class="examples-container">
+          <div class="example-card">
+            <img data-src="https://belayarod.ru/leto/1" alt="Пример работы 1" class="example-image">
+            <div class="example-content">
+              <h3 class="example-title">Автоматизация заявок</h3>
+              <p class="example-description">Уведомления и оплата через Telegram/ВК</p>
+            </div>
+          </div>
+          
+          <div class="example-card">
+            <img data-src="https://belayarod.ru/leto/2" alt="Пример работы 2" class="example-image">
+            <div class="example-content">
+              <h3 class="example-title">Разработка логотипа</h3>
+              <p class="example-description"></p>
+            </div>
+          </div>
+          
+          <div class="example-card">
+            <img data-src="https://belayarod.ru/leto/3" alt="Пример работы 3" class="example-image">
+            <div class="example-content">
+              <h3 class="example-title">Дизайн афиши мероприятия</h3>
+              <p class="example-description"></p>
+            </div>
+          </div>
+          
+          <div class="example-card">
+            <img data-src="https://belayarod.ru/leto/4" alt="Пример работы 4" class="example-image">
+            <div class="example-content">
+              <h3 class="example-title">Атмосфера для практик</h3>
+              <p class="example-description"></p>
+            </div>
+          </div>
+          <div class="example-card">
+            <img data-src="https://belayarod.ru/leto/6" alt="Пример работы 6" class="example-image">
+            <div class="example-content">
+              <h3 class="example-title">Сценарий вашего ретрита</h3>
+              <p class="example-description"></p>
+            </div>
+          </div>
+          
+         <div class="example-card">
+            <img data-src="https://belayarod.ru/leto/8" alt="Пример работы 8" class="example-image">
+            <div class="example-content">
+              <h3 class="example-title">Визуальная упаковка</h3>
+              <p class="example-description">Магические атрибуты</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <span class="footer-text">Создадим пространство, в которое хочется прийти</span>
+      <a href="https://t.me/adpractbot" target="_blank" class="footer-button">Tg @adpractbot</a>
+      <a href="https://vk.me/club235635247" target="_blank" class="footer-button">VK</a>
+          </div>
+           <p class="example-description">* - стоимость базовая, в зависимости от сложности стоимость может меняться</p
+  </div>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const images = document.querySelectorAll('.example-image');
+      images.forEach(img => {
+        const src = img.getAttribute('data-src');
+        if (src) {
+          img.src = src;
+        }
+      });
+    });
+  </script>
+</div>
+</body>
+</html>
